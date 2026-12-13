@@ -1,193 +1,214 @@
 # Databricks Lakehouse Data Engineering Lab
 
-End-to-end data engineering project designed to demonstrate practical experience with modern Lakehouse architecture using Databricks, Apache Spark, PySpark, Delta Lake, data quality, orchestration, governance, and CI/CD.
+![CI](https://github.com/brodyandre/databricks-lakehouse-data-engineering-lab/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Databricks](https://img.shields.io/badge/Databricks-Lakehouse-FF3621)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-PySpark-E25A1C)
+![Delta Lake](https://img.shields.io/badge/Delta%20Lake-Enabled-00ADD8)
 
-## Project Goal
+## Overview
 
-The goal of this project is to simulate a production-oriented data engineering platform for a retail/e-commerce scenario.
+An end-to-end data engineering portfolio project implementing a
+batch-oriented Lakehouse for a synthetic retail and e-commerce
+business scenario.
 
-The solution will process customer, product, order, payment, and shipment data through a Medallion Architecture composed of Bronze, Silver, and Gold layers.
+The solution was developed and validated locally and on Databricks
+Free Edition using serverless compute, Unity Catalog, PySpark,
+Delta Lake, automated data quality controls, and declarative
+workflow deployment.
 
-The project is being developed incrementally, with automated tests, code quality checks, documentation, and reproducible infrastructure/configuration.
+## Architecture
 
-## Target Architecture
-
-```text
-Data Sources
-    |
-    v
-Ingestion
-    |
-    v
-Bronze Layer
-Raw and historical data
-    |
-    v
-Silver Layer
-Cleaning, validation, deduplication and enrichment
-    |
-    v
-Gold Layer
-Business-ready datasets and analytical data marts
-    |
-    v
-SQL / Analytics / Dashboards
+```mermaid
+flowchart TD
+    A[Synthetic Retail Data] --> B[Bronze - Delta Tables]
+    B --> C[Silver - Data Quality]
+    C --> D[Gold - Analytical Tables]
+    C --> E[Rejected Records]
+    C --> F[Quality Metrics]
+    D --> G[Quality Gate]
+    F --> G
+    E --> G
+    G --> H[SQL and Business Analytics]
 ```
 
-## Planned Technology Stack
+The Databricks workflow executes four sequential tasks:
 
-- Databricks
-- Apache Spark
-- PySpark
-- Spark SQL
-- Delta Lake
-- Medallion Architecture
-- Unity Catalog
-- Databricks Workflows
-- Structured Streaming
-- Databricks Declarative Automation Bundles
-- Python
-- SQL
-- pytest
-- Ruff
-- GitHub Actions
-- Git
+1. Bronze ingestion
+2. Silver transformation
+3. Gold analytical processing
+4. Automated quality validation
 
-## Planned Engineering Capabilities
+## Technology Stack
 
-The project will progressively demonstrate:
+| Technology | Application |
+|---|---|
+| Databricks | Lakehouse platform and serverless execution |
+| Apache Spark / PySpark | Distributed data processing |
+| Delta Lake | Transactional table storage |
+| Unity Catalog | Catalog, schema and managed tables |
+| Databricks Jobs | Pipeline orchestration |
+| Declarative Automation Bundles | Infrastructure and job deployment |
+| Python 3.12 | Data engineering and development |
+| Spark SQL | Analytical queries and data validation |
+| pytest | Automated regression testing |
+| Ruff | Code quality and formatting |
+| GitHub Actions | Continuous integration |
 
-- Batch data ingestion
-- Streaming ingestion
-- Bronze, Silver, and Gold data layers
-- Delta Lake ACID transactions
-- MERGE and upsert operations
-- Schema enforcement and schema evolution
-- Data quality rules and quality gates
-- Deduplication
-- Business transformations
-- Dimensional and analytical data marts
-- Data governance
-- Pipeline orchestration
-- Observability and operational metadata
-- Spark performance optimization
-- Automated testing
-- CI/CD
-- Environment-based deployment
+## Validated Results
+
+The deterministic synthetic dataset contains six retail entities.
+
+| Dataset | Bronze | Silver | Rejected |
+|---|---:|---:|---:|
+| Customers | 500 | 495 | 5 |
+| Products | 100 | 100 | 0 |
+| Orders | 2,000 | 2,000 | 0 |
+| Order items | 5,930 | 5,871 | 59 |
+| Payments | 2,000 | 2,000 | 0 |
+| Shipments | 1,814 | 1,814 | 0 |
+| **Total** | **12,344** | **12,280** | **64** |
+
+Overall data acceptance rate: **99.48%**.
+
+### Business KPIs
+
+All financial results represent synthetic educational data.
+
+| Indicator | Validated result |
+|---|---:|
+| Commercial revenue | BRL 17,120,904.23 |
+| Eligible orders | 1,598 |
+| Active customers | 476 |
+| Average order value | BRL 10,713.96 |
+| Items sold | 14,039 |
+
+Commercial revenue is calculated from valid order items associated
+with eligible orders and valid customers. It does not represent
+cash settlement or real-world financial results.
+
+## Engineering Capabilities
+
+- Reproducible synthetic data generation
+- Medallion Architecture with Bronze, Silver and Gold layers
+- Managed Delta tables
+- Business-key deduplication
+- Data quality rules and rejected-record isolation
+- Quality metrics and record-count reconciliation
+- Batch-level lineage using ingestion identifiers
+- Commercial aggregations and analytical datasets
+- Automated quality gates
+- Sequential workflow orchestration
+- Repeatable snapshot processing
+- Python wheel packaging
+- Declarative Databricks deployment
+- Automated testing and continuous integration
 
 ## Repository Structure
 
 ```text
 .
-├── .github/
-│   └── workflows/
-├── data/
-│   ├── generator/
-│   └── sample/
-├── docs/
-├── notebooks/
-├── resources/
-├── sql/
-├── src/
-│   └── databricks_lakehouse/
-├── tests/
-├── .gitignore
-├── pyproject.toml
-├── requirements-dev.txt
-└── README.md
+├── .github/workflows/       # Continuous integration
+├── data/generator/          # Local execution and data generation
+├── docs/                    # Technical documentation
+├── notebooks/databricks/    # Databricks execution notebooks
+├── resources/databricks/    # Declarative job definitions
+├── sql/                     # SQL environment setup
+├── src/databricks_lakehouse/
+│   ├── bronze/              # Bronze ingestion
+│   ├── silver/              # Quality and transformations
+│   ├── gold/                # Business analytics
+│   ├── config/              # Runtime configuration
+│   ├── schemas/             # Data contracts
+│   └── synthetic/           # Packaged data generator
+├── tests/                   # Automated tests
+├── databricks.yml           # Bundle configuration
+└── pyproject.toml           # Python project configuration
 ```
 
-## Development Environment
+## Local Development
 
-The project uses Python 3.12 and an isolated virtual environment.
+Prerequisites:
 
-Create the virtual environment:
+- Python 3.12
+- Compatible Java runtime for local Spark
+- Git
 
 ```bash
 python3.12 -m venv .venv
-```
-
-Activate it:
-
-```bash
 source .venv/bin/activate
-```
-
-Install development dependencies:
-
-```bash
 python -m pip install -r requirements-dev.txt
+python -m pip install -e .
 ```
 
-## Quality Checks
-
-Run automated tests:
+Generate the local datasets and execute the processing layers:
 
 ```bash
-pytest
+python data/generator/generate_retail_data.py
+python data/generator/run_bronze_ingestion.py
+python data/generator/run_silver_processing.py
+python data/generator/run_gold_processing.py
 ```
 
-Run linting:
+Run the quality checks:
 
 ```bash
 ruff check .
+ruff format --check .
+python -m pytest
 ```
 
-Check formatting:
+Latest local regression checkpoint: **62 passing tests**.
+
+## Databricks Deployment
+
+The project includes a Declarative Automation Bundle and a
+serverless Medallion workflow.
+
+Before deploying to another workspace, configure the workspace
+host in `databricks.yml`, authenticate the Databricks CLI,
+and ensure that the target catalog and schema are accessible.
+
+Use a development target and a dedicated schema for the lab.
 
 ```bash
-ruff format --check .
+databricks bundle validate --target dev --profile databricks-free
+databricks bundle deploy --target dev --profile databricks-free
+databricks bundle run medallion_job --target dev --profile databricks-free
 ```
 
-## Current Status
+The bundle builds and uploads the Python wheel required by
+the workflow.
 
-### Bootstrap
+## Operational Validation
 
-- [x] Repository initialized
-- [x] Main branch configured
-- [x] Python 3.12 environment
-- [x] Virtual environment
-- [x] pytest configuration
-- [x] Ruff linting and formatting
-- [x] Initial automated tests
-- [ ] GitHub Actions CI
-- [ ] Synthetic dataset generator
-- [ ] Local PySpark environment
-- [ ] Bronze ingestion pipeline
-- [ ] Silver transformation pipeline
-- [ ] Gold analytical layer
-- [ ] Delta Lake implementation
-- [ ] Data quality framework
-- [ ] Databricks workspace integration
-- [ ] Unity Catalog
-- [ ] Databricks Workflows
-- [ ] Structured Streaming
-- [ ] CI/CD deployment
+On December 13, 2026, the complete Medallion workflow was
+successfully executed on Databricks Free Edition.
 
-## Business Scenario
+Validation includes:
 
-The project will use a synthetic retail/e-commerce domain containing datasets such as:
+- Expected row counts across all three layers
+- Rejected-record counts
+- Duplicate-count reconciliation
+- Consistent batch identifiers
+- Business KPI validation
+- Revenue reconciliation across analytical tables
+- Repeated end-to-end workflow execution
 
-- Customers
-- Products
-- Orders
-- Order items
-- Payments
-- Shipments
+## Scope and Limitations
 
-The Gold layer will eventually expose analytical datasets for metrics such as:
+This project is a production-oriented educational lab, not a
+production service.
 
-- Revenue
-- Average order value
-- Customer recurrence
-- Product performance
-- Delivery performance
-- Cancellation rate
-- Customer lifetime value
-- Revenue by region
+The current implementation processes deterministic batch
+snapshots using overwrite semantics. Incremental MERGE operations,
+Structured Streaming, production-scale performance benchmarks,
+and cross-table atomic publication are outside the current scope.
 
 ## Author
 
 **Luiz André de Souza**
 
-Data Engineering | Python | SQL | Cloud | DataOps | DevOps
+Data Engineering | Python | SQL | Databricks | Cloud | DataOps
+
+[LinkedIn](https://www.linkedin.com/in/luiz-andre-souza-data-engineer/)

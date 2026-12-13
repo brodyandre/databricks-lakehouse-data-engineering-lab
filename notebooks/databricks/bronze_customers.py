@@ -20,7 +20,7 @@ schema = dbutils.widgets.get("schema")
 if not schema:
     raise ValueError("The schema parameter must not be empty.")
 
-target_table = f"{catalog}.{schema}.bronze_customers"
+target_table = f"{catalog}.{schema}.bronze_customers_demo"
 
 print(f"Target table: {target_table}")
 
