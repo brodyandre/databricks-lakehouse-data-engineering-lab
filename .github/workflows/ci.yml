@@ -9,11 +9,28 @@ on:
 jobs:
   quality:
     name: Tests and Code Quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+
+    env:
+      PYSPARK_SUBMIT_ARGS: >-
+        --repositories https://repo.maven.apache.org/maven2
+        pyspark-shell
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Verify Java runtime
+        run: |
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+          java -version 2>&1 | grep -E 'version "17[.]'
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,6 +55,15 @@ jobs:
 
       - name: Validate synthetic retail dataset
         run: python data/generator/validate_retail_data.py
+
+      - name: Verify Delta Lake Maven artifact
+        run: |
+          curl --fail --silent --show-error --location \
+            --retry 4 --retry-all-errors \
+            --connect-timeout 15 --max-time 60 \
+            --output /dev/null \
+            https://repo.maven.apache.org/maven2/io/delta/delta-spark_4.1_2.13/4.1.0/delta-spark_4.1_2.13-4.1.0.pom
+          echo "Delta Lake Maven artifact available"
 
       - name: Generate Bronze layer
         run: python data/generator/run_bronze_ingestion.py
