@@ -6,6 +6,25 @@
 ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-PySpark-E25A1C)
 ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-Enabled-00ADD8)
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Technology Stack](#technology-stack)
+- [Validated Results](#validated-results)
+  - [Business KPIs](#business-kpis)
+- [Databricks execution and AI/BI dashboard](#databricks-execution-and-aibi-dashboard)
+  - [Serverless Medallion workflow](#serverless-medallion-workflow)
+  - [Business intelligence](#business-intelligence)
+  - [Data quality and governance](#data-quality-and-governance)
+- [Engineering Capabilities](#engineering-capabilities)
+- [Repository Structure](#repository-structure)
+- [Local Development](#local-development)
+- [Databricks Deployment](#databricks-deployment)
+- [Operational Validation](#operational-validation)
+- [Scope and Limitations](#scope-and-limitations)
+- [Author](#author)
+
 ## Overview
 
 An end-to-end data engineering portfolio project implementing a
@@ -16,6 +35,8 @@ The solution was developed and validated locally and on Databricks
 Free Edition using serverless compute, Unity Catalog, PySpark,
 Delta Lake, automated data quality controls, and declarative
 workflow deployment.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ## Architecture
 
@@ -39,6 +60,8 @@ The Databricks workflow executes four sequential tasks:
 3. Gold analytical processing
 4. Automated quality validation
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Technology Stack
 
 | Technology | Application |
@@ -54,6 +77,8 @@ The Databricks workflow executes four sequential tasks:
 | pytest | Automated regression testing |
 | Ruff | Code quality and formatting |
 | GitHub Actions | Continuous integration |
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ## Validated Results
 
@@ -71,6 +96,8 @@ The deterministic synthetic dataset contains six retail entities.
 
 Overall data acceptance rate: **99.48%**.
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Business KPIs
 
 All financial results represent synthetic educational data.
@@ -87,11 +114,15 @@ Commercial revenue is calculated from valid order items associated
 with eligible orders and valid customers. It does not represent
 cash settlement or real-world financial results.
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Databricks execution and AI/BI dashboard
 
 The following evidence was captured on December 13, 2026, in Databricks
 Free Edition. Screenshots are cropped to the relevant content to avoid
 exposing unrelated workspace information.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### Serverless Medallion workflow
 
@@ -101,12 +132,16 @@ consistency and business KPI reconciliation.
 
 ![Successful Bronze, Silver, Gold and validation tasks in Databricks](docs/images/databricks-medallion-workflow.png)
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Business intelligence
 
 The AI/BI dashboard reads Gold Delta tables and displays commercial KPIs
 and revenue by category. All monetary values represent synthetic data.
 
 ![Business KPI counters in the Databricks dashboard editor](docs/images/databricks-business-kpis.png)
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### Data quality and governance
 
@@ -125,6 +160,8 @@ The workspace is not intended for unrestricted public access. The
 screenshots and definition provide reproducible portfolio evidence
 without requiring access to the author's workspace.
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Engineering Capabilities
 
 - Reproducible synthetic data generation
@@ -141,6 +178,8 @@ without requiring access to the author's workspace.
 - Python wheel packaging
 - Declarative Databricks deployment
 - Automated testing and continuous integration
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ## Repository Structure
 
@@ -163,6 +202,8 @@ without requiring access to the author's workspace.
 ├── databricks.yml           # Bundle configuration
 └── pyproject.toml           # Python project configuration
 ```
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ## Local Development
 
@@ -198,6 +239,8 @@ python -m pytest
 
 Latest local regression checkpoint: **62 passing tests**.
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Databricks Deployment
 
 The project includes a Declarative Automation Bundle and a
@@ -218,6 +261,8 @@ databricks bundle run medallion_job --target dev --profile databricks-free
 The bundle builds and uploads the Python wheel required by
 the workflow.
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Operational Validation
 
 On December 13, 2026, the complete Medallion workflow was
@@ -233,6 +278,8 @@ Validation includes:
 - Revenue reconciliation across analytical tables
 - Repeated end-to-end workflow execution
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Scope and Limitations
 
 This project is a production-oriented educational lab, not a
@@ -243,6 +290,8 @@ snapshots using overwrite semantics. Incremental MERGE operations,
 Structured Streaming, production-scale performance benchmarks,
 and cross-table atomic publication are outside the current scope.
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ## Author
 
 **Luiz André de Souza**
@@ -250,3 +299,5 @@ and cross-table atomic publication are outside the current scope.
 Data Engineering | Python | SQL | Databricks | Cloud | DataOps
 
 [LinkedIn](https://www.linkedin.com/in/luiz-andre-souza-data-engineer/)
+
+[↑ Back to Table of Contents](#table-of-contents)
