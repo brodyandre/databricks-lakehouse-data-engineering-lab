@@ -87,6 +87,44 @@ Commercial revenue is calculated from valid order items associated
 with eligible orders and valid customers. It does not represent
 cash settlement or real-world financial results.
 
+## Databricks execution and AI/BI dashboard
+
+The following evidence was captured on December 13, 2026, in Databricks
+Free Edition. Screenshots are cropped to the relevant content to avoid
+exposing unrelated workspace information.
+
+### Serverless Medallion workflow
+
+All four sequential tasks completed successfully in two end-to-end runs.
+The workflow includes an automated quality gate for record counts, batch
+consistency and business KPI reconciliation.
+
+![Successful Bronze, Silver, Gold and validation tasks in Databricks](docs/images/databricks-medallion-workflow.png)
+
+### Business intelligence
+
+The AI/BI dashboard reads Gold Delta tables and displays commercial KPIs
+and revenue by category. All monetary values represent synthetic data.
+
+![Business KPI counters in the Databricks dashboard editor](docs/images/databricks-business-kpis.png)
+
+### Data quality and governance
+
+The dashboard also displays the reconciliation of input, accepted,
+rejected and duplicate records, including quality rates by entity.
+
+![Data quality metrics and entity-level reconciliation](docs/images/databricks-data-quality.png)
+
+The [dashboard definition](docs/dashboards/retail-lakehouse-analytics.lvdash.json)
+contains four SQL datasets, ten KPI counters, a bar chart and a detailed
+quality table. See the [import and configuration guide](docs/dashboards/README.md)
+to reproduce the dashboard in an authorized workspace. The optimized
+export was structurally validated; its re-import is not yet verified.
+
+The workspace is not intended for unrestricted public access. The
+screenshots and definition provide reproducible portfolio evidence
+without requiring access to the author's workspace.
+
 ## Engineering Capabilities
 
 - Reproducible synthetic data generation
@@ -131,7 +169,7 @@ cash settlement or real-world financial results.
 Prerequisites:
 
 - Python 3.12
-- Compatible Java runtime for local Spark
+- Java 17 LTS (the version used by CI)
 - Git
 
 ```bash
