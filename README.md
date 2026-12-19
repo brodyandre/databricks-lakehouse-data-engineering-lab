@@ -23,6 +23,7 @@
 - [Databricks Deployment](#databricks-deployment)
 - [Operational Validation](#operational-validation)
 - [Scope and Limitations](#scope-and-limitations)
+- [Databricks Academy credentials](#databricks-academy-credentials)
 - [Author](#author)
 
 ## Overview
@@ -289,6 +290,28 @@ The current implementation processes deterministic batch
 snapshots using overwrite semantics. Incremental MERGE operations,
 Structured Streaming, production-scale performance benchmarks,
 and cross-table atomic publication are outside the current scope.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+## Databricks Academy credentials
+
+Luiz André de Souza completed the **Data Engineer Learning Plan** on December 18, 2026 (11 courses, 16h 22m). The eight Knowledge Badges below cover ingestion, orchestration, pipelines, DevOps, privacy, performance and deployment.
+
+<p align="center">
+  <img src="docs/badges/lakeflow-connect.webp" width="21%" alt="Data Ingestion with Lakeflow Connect">
+  <img src="docs/badges/lakeflow-jobs.webp" width="21%" alt="Deploy Workloads with Lakeflow Jobs">
+  <img src="docs/badges/spark-pipelines.webp" width="21%" alt="Build Data Pipelines with Apache Spark Declarative Pipelines">
+  <img src="docs/badges/advanced-pipelines.webp" width="21%" alt="Advanced Techniques with Apache Spark Declarative Pipelines">
+</p>
+
+<p align="center">
+  <img src="docs/badges/devops.webp" width="21%" alt="DevOps Essentials for Data Engineering">
+  <img src="docs/badges/privacy.webp" width="21%" alt="Databricks Data Privacy">
+  <img src="docs/badges/performance.webp" width="21%" alt="Databricks Performance Optimization">
+  <img src="docs/badges/bundles.webp" width="21%" alt="Automated Deployment with Declarative Automation Bundles">
+</p>
+
+See the [validated results](#validated-results) for the Bronze-to-Silver record counts and the [Databricks deployment](#databricks-deployment) for the bundle workflow.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
